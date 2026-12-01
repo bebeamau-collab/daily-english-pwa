@@ -1,6 +1,5 @@
 import { MATILDA_ASSETS } from './matilda-assets.js?v=21';
-import { VOICE_ASSETS } from './voice-assets.js?v=22';
-import { TEACHER_ASSETS } from './teacher-assets.js?v=23';
+import { VOICE_ASSETS } from './voice-assets.js?v=26';
 const VOICE_HINTS = {
   female: [
     "samantha", "ava", "allison", "susan", "zoe", "victoria",
@@ -14,9 +13,10 @@ const VOICE_HINTS = {
 
 export const AUDIO_VOICES = {
   female: { id: "matilda", label: "ElevenLabs 女聲", description: "Matilda。只有已錄製的單字、例句與文章會顯示播放按鈕。", fallbackGender: "female" },
-  male: { id: "qwen-ryan", legacyId: "michael", label: "Qwen 男聲", description: "Ryan 男聲。例句與文章採用英文老師的朗讀語氣，發音清晰，語速平穩。", fallbackGender: "male" },
-  slow: { id: "qwen-serena", legacyId: "jasper", label: "Qwen 慢速女聲", description: "Serena 女聲，音檔已預先降為 0.9 倍，適合跟讀。", fallbackGender: "female" },
-  chatterbox: { id: "chatterbox", legacyId: "bella", label: "Chatterbox 女聲", description: "單獨選用 Chatterbox 女聲。新音檔未備妥時沿用既有女聲。", fallbackGender: "female" }
+  male: { id: "edge-andrew", label: "Edge 男聲", description: "Andrew 男聲。標準美式口語，發音沉穩流暢。", fallbackGender: "male" },
+  slow: { id: "edge-aria", label: "Edge 播報女聲", description: "Aria 女聲。咬字清晰立體、句讀分明，適合單字與故事跟讀。", fallbackGender: "female" },
+  chatterbox: { id: "edge-ava", label: "Edge 自然女聲", description: "Ava 女聲。標準美式自然口語。", fallbackGender: "female" },
+  kokoro: { id: "kokoro-heart", label: "Kokoro Heart", description: "開源美式女聲（af_heart），語氣溫潤自然。", fallbackGender: "female" }
 };
 
 // MP3 在產生時已調整語速；瀏覽器維持原速播放，避免即時降速造成破音。
@@ -65,9 +65,7 @@ function getVoiceFile(file, gender) {
   const key = Object.hasOwn(AUDIO_VOICES, gender) ? gender : "female";
   const voice = AUDIO_VOICES[key];
   if (key === "female") return MATILDA_ASSETS.has(file) ? `./audio/matilda/${file}` : null;
-  if (key === "male" && TEACHER_ASSETS.has(file)) return `./audio/qwen-teacher/${file}`;
-  if (VOICE_ASSETS[voice.id].has(file)) return `./audio/${voice.id}/${file}`;
-  return `./audio/${voice.legacyId}/${file}`;
+  return VOICE_ASSETS[voice.id]?.has(file) ? `./audio/${voice.id}/${file}` : null;
 }
 
 export function getAudioPath(audioId, kind, gender = "female") {

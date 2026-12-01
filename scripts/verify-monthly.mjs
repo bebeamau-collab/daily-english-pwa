@@ -11,9 +11,9 @@ const words = WORDS.filter(w=>w.batch===batch);
 const stories = STORIES.filter(s=>s.batch===batch);
 if(words.length!==100 || stories.length!==10)throw new Error('Unknown or incomplete batch');
 const files=new Set();
-for(const voice of ['female','male','slow']){
- for(const w of words)for(const kind of ['word','example-1','example-2'])files.add(getAudioPath(w.audioId,kind,voice));
- for(const s of stories)files.add(getStoryAudioPath(s.id,voice));
+for(const voice of ['female','male','slow','chatterbox']){
+ for(const w of words)for(const kind of ['word','example-1','example-2']){const p=getAudioPath(w.audioId,kind,voice);if(p)files.add(p);}
+ for(const s of stories){const p=getStoryAudioPath(s.id,voice);if(p)files.add(p);}
 }
 let bytes=0;
 for(const file of files){

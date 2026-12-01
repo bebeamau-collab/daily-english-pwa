@@ -85,9 +85,10 @@ h1 { margin: 0; font-size: clamp(1.6rem, 7vw, 2.1rem); line-height: 1.2; letter-
 .voice-control-label, .theme-control-label { padding-left: 8px; display: inline-flex; align-items: center; gap: 6px; color: #ede9fe; font-size: .82rem; font-weight: 800; }
 .voice-control-label svg, .theme-control-label svg, .speak-button svg, .example-speak-button svg, .review-speak-button svg, .review-sentence-button svg, .story-action-button svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .voice-segment, .theme-segment { display: inline-flex; padding: 2px; gap: 2px; border-radius: 10px; background: rgba(17,17,39,.18); }
-.voice-segment { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 560px) {
+.voice-segment { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 620px) {
   .voice-segment { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .voice-option:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 .voice-option, .theme-option {
   min-width: 58px;

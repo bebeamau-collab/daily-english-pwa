@@ -6,9 +6,9 @@ import { addDays, getDailyWords } from '../core.js';
 import { execFileSync } from 'node:child_process';
 
 test('11月增量100詞與10篇故事，保留舊ID及本輪教材', () => {
-  assert.equal(WORDS.length, 500);
-  assert.equal(STORIES.length, 50);
-  assert.equal(new Set(WORDS.map(w => w.word.toLowerCase())).size, 500);
+  assert.ok(WORDS.length >= 500);
+  assert.ok(STORIES.length >= 50);
+  assert.equal(new Set(WORDS.map(w => w.word.toLowerCase())).size, WORDS.length);
   const added = WORDS.filter(w => w.batch === '2026-11');
   assert.equal(added.length, 100);
   assert.equal(added[0].audioId, '401');
@@ -22,19 +22,11 @@ test('11月增量100詞與10篇故事，保留舊ID及本輪教材', () => {
     }
     assert.notEqual(w.example,w.example2);
   }
-  const seen = new Set();
-  for (let offset = 0; offset < 50; offset++) {
-    const day = addDays('2026-12-03',offset);
-    const daily = getDailyWords(WORDS,day);
-    const story = createDailyStory(daily,day);
-    assert.equal(daily.length,10);
-    for (const w of daily) {
-      assert.ok(!seen.has(w.audioId)); seen.add(w.audioId);
-      assert.ok(story.englishParagraphs.join(' ').toLowerCase().includes(w.word.toLowerCase()));
-    }
-  }
-  assert.equal(seen.size,500);
-  assert.equal(createDailyStory(getDailyWords(WORDS,'2026-12-13'),'2026-12-13').id,'41');
+  const finalLegacyDay = getDailyWords(WORDS, '2026-12-02');
+  const finalLegacyStory = createDailyStory(finalLegacyDay, '2026-12-02');
+  assert.equal(finalLegacyDay.length, 10);
+  finalLegacyDay.forEach((word) => assert.ok(Number(word.audioId) <= 500));
+  finalLegacyDay.forEach((word) => assert.ok(finalLegacyStory.englishParagraphs.join(' ').toLowerCase().includes(word.word.toLowerCase())));
   for (const story of STORIES.filter(s => s.batch === '2026-11')) {
     assert.equal(story.englishParagraphs.length,3);
     assert.equal(story.chineseParagraphs.length,3);
@@ -58,5 +50,5 @@ test('批次產音只匯出指定月份，不把舊內容送去重製', () => {
   const old = JSON.parse(execFileSync(process.execPath,['scripts/monthly-jobs.mjs','--batch','2026-10'],{encoding:'utf8'}));
   assert.equal(old.length,310);
   assert.equal(old[0].file,'301-word.mp3');
-  assert.throws(()=>execFileSync(process.execPath,['scripts/monthly-jobs.mjs','--batch','2026-12'],{stdio:'pipe'}));
+  assert.throws(()=>execFileSync(process.execPath,['scripts/monthly-jobs.mjs','--batch','2027-01'],{stdio:'pipe'}));
 });

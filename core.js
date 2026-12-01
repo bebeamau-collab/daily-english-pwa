@@ -1,4 +1,4 @@
-import { curriculumGroup } from './curriculum.js?v=21';
+import { curriculumGroup } from './curriculum.js?v=26';
 export const STORAGE_KEY = "dailyEnglishPwaStateV1";
 export const REVIEW_INTERVALS = [1, 3, 7, 14, 30];
 export const WORDS_PER_DAY = 10;
@@ -64,7 +64,7 @@ export function normalizeState(value) {
   return {
     version: 1,
     theme: value.theme === "dark" ? "dark" : "light",
-    voiceGender: ["female", "male", "slow", "chatterbox"].includes(value.voiceGender) ? value.voiceGender : "female",
+    voiceGender: ["female", "male", "slow", "chatterbox", "kokoro"].includes(value.voiceGender) ? value.voiceGender : "female",
     completedDates: Array.isArray(value.completedDates) ? [...new Set(value.completedDates)].sort() : [],
     learned: value.learned && typeof value.learned === "object" ? value.learned : {},
     reviews: value.reviews && typeof value.reviews === "object" ? value.reviews : {}

@@ -4,9 +4,9 @@
 
 ## 專案內容
 
-目前已擴充至 **500 詞、50 篇故事**（2026-11 批次）。原始300詞與30篇故事仍保留在下列基礎檔案，10月及11月教材分別放在 `monthly-2026-10.js`、`monthly-2026-11.js`；總資料由 `words.js` 與 `story.js` 合併。新批次不會更動已開始輪次或裝置的學習紀錄，11月新詞從下一輪接納，依固定順序12/13首次出現。詳見 [每月擴充規格](docs/monthly-expansion.md) 與 [11月驗收](docs/2026-11-checkpoint.md)。
+目前已經過 2026-12 批次擴充至 **600 詞、60 篇故事**。原始 300 詞與 30 篇故事仍保留在下列基礎檔案，10 月、11 月及 12 月教材分別放在 `monthly-2026-10.js`、`monthly-2026-11.js`、`monthly-2026-12.js`；總資料由 `words.js` 與 `story.js` 合併。新批次不會更動已開始輪次或裝置的學習紀錄，12 月新詞會從下一輪（12/3）起接納。詳見 [每月擴充規格](docs/monthly-expansion.md) 與 [11月驗收](docs/2026-11-checkpoint.md)。
 
-ElevenLabs 女聲使用既有 Matilda 音檔，缺檔的教材只顯示文字。另可選 Qwen 男聲、0.9 倍速 Qwen 女聲及 Chatterbox 女聲。所有音檔都是預先產製的 MP3，播放時不呼叫語音 API。
+ElevenLabs 女聲保留既有 Matilda 音檔（缺檔的教材只顯示文字）。另提供 **Edge 男聲（Andrew）**、**Edge Aria 女聲**、**Edge Ava 女聲**與開源 **Kokoro Heart（af_heart）** 完整覆蓋全部 600 詞與 60 篇故事。所有音檔都是預先產製的 MP3，播放時不呼叫語音 API。
 
 - `index.html`：APP 畫面與 iPhone PWA 設定
 - `styles.css`：手機優先樣式、淺色／深色閱讀模式與安全區域

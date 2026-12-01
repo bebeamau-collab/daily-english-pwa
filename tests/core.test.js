@@ -118,6 +118,7 @@ test("localStorage JSON 往返可持久化，streak 中斷歸零", () => {
   assert.equal(restored.voiceGender, "female");
   assert.equal(normalizeState({ ...state, voiceGender: "slow" }).voiceGender, "slow");
   assert.equal(normalizeState({ ...state, voiceGender: "chatterbox" }).voiceGender, "chatterbox");
+  assert.equal(normalizeState({ ...state, voiceGender: "kokoro" }).voiceGender, "kokoro");
   assert.equal(normalizeState({ ...state, theme: "dark" }).theme, "dark");
   assert.equal(normalizeState({ ...state, theme: "system" }).theme, "light");
   assert.equal(calculateStreak(["2026-07-20", "2026-07-21", "2026-07-22"], "2026-07-23"), 3);
@@ -136,9 +137,11 @@ test("新聲線與裝置語音備援保留各自設定", () => {
   assert.equal(pickAmericanVoice(voices, "slow").name, "Samantha");
   assert.equal(pickAmericanVoice([{ name: "US Voice", lang: "en-US", default: true }], "male").name, "US Voice");
   assert.equal(AUDIO_VOICES.female.id, "matilda");
-  assert.equal(AUDIO_VOICES.male.id, "qwen-ryan");
-  assert.equal(AUDIO_VOICES.slow.id, "qwen-serena");
-  assert.match(AUDIO_VOICES.slow.description, /0\.9 倍/);
+  assert.equal(AUDIO_VOICES.male.id, "edge-andrew");
+  assert.equal(AUDIO_VOICES.slow.id, "edge-aria");
+  assert.equal(AUDIO_VOICES.chatterbox.id, "edge-ava");
+  assert.equal(AUDIO_VOICES.kokoro.id, "kokoro-heart");
+  assert.match(AUDIO_VOICES.slow.description, /咬字清晰/);
   assert.equal(AUDIO_PLAYBACK_RATE, 1);
   assert.equal(AUDIO_GAIN, 1.55);
   assert.equal(DEVICE_SPEECH_RATE, 0.86);

@@ -19,7 +19,7 @@
         document.documentElement.dataset.theme = "light";
       }
     </script>
-    <link rel="stylesheet" href="./styles.css?v=24">
+    <link rel="stylesheet" href="./styles.css?v=26">
     <title>每日英文單字</title>
   </head>
   <body>
@@ -44,11 +44,12 @@
           </span>
           <span class="voice-segment">
             <button class="voice-option is-active" type="button" data-voice-gender="female" aria-pressed="true">ElevenLabs 女聲</button>
-            <button class="voice-option" type="button" data-voice-gender="male" aria-pressed="false">Qwen 男聲</button>
-            <button class="voice-option voice-option-slow" type="button" data-voice-gender="slow" aria-pressed="false" aria-label="Qwen 慢速女聲，適合第一次聽與跟讀">
-              Qwen 慢速女聲
+            <button class="voice-option" type="button" data-voice-gender="male" aria-pressed="false">Edge 男聲</button>
+            <button class="voice-option voice-option-slow" type="button" data-voice-gender="slow" aria-pressed="false" aria-label="Edge 播報女聲（Aria），咬字清晰立體，適合單字與故事跟讀">
+              Edge Aria
             </button>
-            <button class="voice-option" type="button" data-voice-gender="chatterbox" aria-pressed="false">Chatterbox 女聲</button>
+            <button class="voice-option" type="button" data-voice-gender="chatterbox" aria-pressed="false">Edge Ava</button>
+            <button class="voice-option" type="button" data-voice-gender="kokoro" aria-pressed="false">Kokoro Heart</button>
           </span>
           <span id="voice-description" class="voice-description" aria-live="polite">ElevenLabs 女聲：Matilda。只有已錄製的單字、例句與文章會顯示播放按鈕。</span>
         </div>
@@ -267,6 +268,6 @@
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="./app.js?v=24"></script>
+    <script type="module" src="./app.js?v=26"></script>
   </body>
 </html>

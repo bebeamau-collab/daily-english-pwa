@@ -1,23 +1,23 @@
-const CACHE_NAME = "daily-english-v24";
-const LEGACY_AUDIO_CACHES = new Set(["daily-english-v21", "daily-english-v22", "daily-english-v23"]);
+const CACHE_NAME = "daily-english-v26";
+const LEGACY_AUDIO_CACHES = new Set(["daily-english-v21", "daily-english-v22", "daily-english-v23", "daily-english-v24", "daily-english-v25"]);
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=24",
-  "./app.js?v=24",
-  "./core.js?v=22",
-  "./speech.js?v=23",
-  "./story.js?v=22",
+  "./styles.css?v=26",
+  "./app.js?v=26",
+  "./core.js?v=26",
+  "./speech.js?v=26",
+  "./story.js?v=26",
   "./stories-data.js?v=21",
-  "./words.js?v=21",
+  "./words.js?v=26",
   "./second-examples.js?v=21",
   "./phonetics.js?v=21",
-  "./curriculum.js?v=21",
+  "./curriculum.js?v=26",
   "./monthly-2026-10.js?v=21",
   "./monthly-2026-11.js?v=21",
+  "./monthly-2026-12.js?v=26",
   "./matilda-assets.js?v=21",
-  "./voice-assets.js?v=22",
-  "./teacher-assets.js?v=23",
+  "./voice-assets.js?v=26",
   "./manifest.webmanifest",
   "./icons/icon-180.png",
   "./icons/icon-512.png"
