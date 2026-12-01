@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { getAudioPath, getStoryAudioPath } from '../speech.js';
-import { MATILDA_ASSETS } from '../matilda-assets.js?v=21';
+import { MATILDA_ASSETS } from '../matilda-assets.js?v=27';
 import { VOICE_ASSETS } from '../voice-assets.js?v=26';
 import { WORDS } from '../words.js';
 import { STORIES } from '../story.js';

@@ -19,7 +19,7 @@ import {
   getStoryAudioPath,
   pickAmericanVoice,
   voicePitch
-} from "./speech.js?v=26";
+} from "./speech.js?v=27";
 import {
   createDailyStory,
   createStoryTimeline,

@@ -1,12 +1,12 @@
-const CACHE_NAME = "daily-english-v26";
-const LEGACY_AUDIO_CACHES = new Set(["daily-english-v21", "daily-english-v22", "daily-english-v23", "daily-english-v24", "daily-english-v25"]);
+const CACHE_NAME = "daily-english-v27";
+const LEGACY_AUDIO_CACHES = new Set(["daily-english-v21", "daily-english-v22", "daily-english-v23", "daily-english-v24", "daily-english-v25", "daily-english-v26"]);
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css?v=26",
-  "./app.js?v=26",
+  "./app.js?v=27",
   "./core.js?v=26",
-  "./speech.js?v=26",
+  "./speech.js?v=27",
   "./story.js?v=26",
   "./stories-data.js?v=21",
   "./words.js?v=26",
@@ -16,7 +16,7 @@ const APP_SHELL = [
   "./monthly-2026-10.js?v=21",
   "./monthly-2026-11.js?v=21",
   "./monthly-2026-12.js?v=26",
-  "./matilda-assets.js?v=21",
+  "./matilda-assets.js?v=27",
   "./voice-assets.js?v=26",
   "./manifest.webmanifest",
   "./icons/icon-180.png",
